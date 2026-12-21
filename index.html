@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <title>灯港共享充电桩实时监控系统</title>
+    <!-- 加载 CheerpJ 运行时 -->
+    <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+</head>
+<body style="margin:0; background:#0c1625; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh;">
+    <h2 style="color:#e6f0fa; font-family: 'Microsoft YaHei', sans-serif; margin-bottom: 12px;">
+        灯港共享充电桩实时监控系统
+    </h2>
+    <p style="color:#91a5b9; font-family: 'Microsoft YaHei', sans-serif;">
+        正在加载 Java 运行环境，请稍候...
+    </p>
+    <div id="display"></div>
+
+    <script type="module">
+        // 初始化 CheerpJ，指定 Java 版本为 17
+        await cheerpjInit({ version: 17 });
+
+        // 创建显示区域，尺寸可根据你的界面调整
+        cheerpjCreateDisplay(1400, 900, document.getElementById("display"));
+
+        // 运行 JAR 文件，注意路径必须以 /app/ 开头
+        await cheerpjRunJar("/app/ChargeMonitor.jar");
+    </script>
+</body>
+</html>
